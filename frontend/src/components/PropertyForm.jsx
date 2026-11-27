@@ -1,12 +1,22 @@
 import { useState } from 'react';
-import { TIPURI_PROPRIETATI } from '../constants.js';
+import { CATEGORII, TIPURI_PROPRIETATI } from '../constants.js';
 import styles from './PropertyForm.module.css';
 
 const TITLU_MAX = 100;
+const LOCATIE_MAX = 150;
+const DEFAULT_POZA =
+    'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=80';
 
 export default function PropertyForm({ onAdd }) {
     const [titlu, setTitlu] = useState('');
     const [tipProprietate, setTipProprietate] = useState('apartament');
+    const [categorie, setCategorie] = useState('vanzare');
+    const [locatie, setLocatie] = useState('');
+    const [pret, setPret] = useState('');
+    const [suprafata, setSuprafata] = useState('');
+    const [camere, setCamere] = useState('');
+    const [descriere, setDescriere] = useState('');
+    const [poza, setPoza] = useState('');
     const [eroare, setEroare] = useState('');
     const [trimite, setTrimite] = useState(false);
 
@@ -17,6 +27,9 @@ export default function PropertyForm({ onAdd }) {
         }
         if (t.length > TITLU_MAX) {
             return `Titlul are maximum ${TITLU_MAX} de caractere.`;
+        }
+        if (locatie.trim().length > LOCATIE_MAX) {
+            return `Locatia are maximum ${LOCATIE_MAX} de caractere.`;
         }
         return '';
     }
@@ -32,27 +45,37 @@ export default function PropertyForm({ onAdd }) {
         setEroare('');
         setTrimite(true);
 
+        const pozeList = poza
+            .split(',')
+            .map((url) => url.trim())
+            .filter(Boolean);
+
         try {
             await onAdd({
                 titlu: titlu.trim(),
                 tip_proprietate: tipProprietate,
                 status: 'activ',
                 vandut: false,
-                categorie: 'vanzare',
-                pret: 85000,
-                suprafata: 50,
-                camere: 2,
-                locatie: 'Bucuresti',
-                descriere: 'Proprietate adaugata recent',
-                poze: [
-                    'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=80'
-                ],
+                categorie,
+                pret: Number(pret) > 0 ? Number(pret) : 85000,
+                suprafata: Number(suprafata) > 0 ? Number(suprafata) : 50,
+                camere: Number(camere) > 0 ? Number(camere) : 2,
+                locatie: locatie.trim() || 'Bucuresti',
+                descriere: descriere.trim() || 'Proprietate adaugata recent',
+                poze: pozeList.length > 0 ? pozeList : [DEFAULT_POZA],
                 utilizator: 'Utilizator nou',
                 data_publicarii: new Date().toISOString().slice(0, 10)
             });
 
             setTitlu('');
             setTipProprietate('apartament');
+            setCategorie('vanzare');
+            setLocatie('');
+            setPret('');
+            setSuprafata('');
+            setCamere('');
+            setDescriere('');
+            setPoza('');
         } catch (err) {
             setEroare(err.message);
         } finally {
@@ -75,19 +98,108 @@ export default function PropertyForm({ onAdd }) {
                 />
             </label>
 
+            <div className={styles.row}>
+                <label>
+                    Tip proprietate
+                    <select
+                        value={tipProprietate}
+                        onChange={(event) => setTipProprietate(event.target.value)}
+                        data-testid="form-tip_proprietate"
+                    >
+                        {TIPURI_PROPRIETATI.map((p) => (
+                            <option key={p.value} value={p.value}>
+                                {p.label}
+                            </option>
+                        ))}
+                    </select>
+                </label>
+
+                <label>
+                    Categorie
+                    <select
+                        value={categorie}
+                        onChange={(event) => setCategorie(event.target.value)}
+                        data-testid="form-categorie"
+                    >
+                        {CATEGORII.map((c) => (
+                            <option key={c.value} value={c.value}>
+                                {c.label}
+                            </option>
+                        ))}
+                    </select>
+                </label>
+            </div>
+
             <label>
-                Tip proprietate
-                <select
-                    value={tipProprietate}
-                    onChange={(event) => setTipProprietate(event.target.value)}
-                    data-testid="form-tip_proprietate"
-                >
-                    {TIPURI_PROPRIETATI.map((p) => (
-                        <option key={p.value} value={p.value}>
-                            {p.label}
-                        </option>
-                    ))}
-                </select>
+                Locatie
+                <input
+                    type="text"
+                    value={locatie}
+                    onChange={(event) => setLocatie(event.target.value)}
+                    placeholder="Ex: Eroilor, Bucuresti"
+                    maxLength={LOCATIE_MAX}
+                    data-testid="form-locatie"
+                />
+            </label>
+
+            <div className={styles.rowThree}>
+                <label>
+                    Pret (EUR)
+                    <input
+                        type="number"
+                        min="1"
+                        value={pret}
+                        onChange={(event) => setPret(event.target.value)}
+                        placeholder="85000"
+                        data-testid="form-pret"
+                    />
+                </label>
+
+                <label>
+                    Suprafata (m2)
+                    <input
+                        type="number"
+                        min="1"
+                        value={suprafata}
+                        onChange={(event) => setSuprafata(event.target.value)}
+                        placeholder="50"
+                        data-testid="form-suprafata"
+                    />
+                </label>
+
+                <label>
+                    Camere
+                    <input
+                        type="number"
+                        min="1"
+                        value={camere}
+                        onChange={(event) => setCamere(event.target.value)}
+                        placeholder="2"
+                        data-testid="form-camere"
+                    />
+                </label>
+            </div>
+
+            <label>
+                Descriere
+                <textarea
+                    rows={2}
+                    value={descriere}
+                    onChange={(event) => setDescriere(event.target.value)}
+                    placeholder="Descriere scurta a proprietatii"
+                    data-testid="form-descriere"
+                />
+            </label>
+
+            <label>
+                URL poza
+                <input
+                    type="url"
+                    value={poza}
+                    onChange={(event) => setPoza(event.target.value)}
+                    placeholder="https://... (optional, separate prin virgula)"
+                    data-testid="form-poze"
+                />
             </label>
 
             {eroare && (

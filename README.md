@@ -244,6 +244,37 @@ Details per stage are in the `ai_log/` folder.
 | S8-R7 | README Stage 8 section + AI log | [README.md](https://github.com/Jhin00412/Proiect-Tehnologii-Web/blob/83bc05d544177d2c781c2cb66b034c46ae735902/README.md) - [ai_log/etapa-08.md](https://github.com/Jhin00412/Proiect-Tehnologii-Web/blob/83bc05d544177d2c781c2cb66b034c46ae735902/ai_log/etapa-08.md) | read |
 | S8-R8 | commit "Stage 8: routing and detail page" pushed | [Stage 8 commit](https://github.com/Jhin00412/Proiect-Tehnologii-Web/commit/83bc05d544177d2c781c2cb66b034c46ae735902) | check commit history |
 
+## Stage 9: own backend
+
+`json-server` is gone. The API is an Express server in `backend/`, with REST routes (`/proprietati`), server-side validation, and CORS. Data is still kept in memory and resets on restart.
+
+### How to run
+
+```sh
+cd backend && npm install && npm run dev    # terminal 1, port 3001
+cd frontend && npm install && npm run dev   # terminal 2, port 5173
+```
+
+## AI usage
+
+| Tool | Used for |
+| --- | --- |
+| Google Antigravity / Gemini | Creare server Express in `backend/` (rute REST `/proprietati`, validare pe server, CORS, tratare erori), actualizare `frontend/src/api.js` pentru `body.error`, eliminare `json-server`; see [ai_log/etapa-09.md](ai_log/etapa-09.md). |
+
+Details per stage are in the `ai_log/` folder.
+
+### Checklist Etapa 9
+
+| ID | Requirement | Where | How to check |
+|---|---|---|---|
+| S9-R1 | `npm run dev` in `backend/` starts the API on 3001 | `backend/package.json`, `backend/src/server.js` | run it, open `/health` |
+| S9-R2 | all five routes answer with the right codes | `backend/src/routes/proprietati.js` | curl commands on `/proprietati` |
+| S9-R3 | invalid data returns 400 with a clear message | `backend/src/validation.js` | `POST` with empty title |
+| S9-R4 | React app works with `json-server` removed | `frontend/package.json`, `frontend/src/api.js` | stop everything but backend |
+| S9-R5 | no CORS errors in the browser console | `backend/src/app.js` | open console |
+| S9-R6 | README Stage 9 section + AI log | `README.md`, `ai_log/etapa-09.md` | read |
+| S9-R7 | commit "Stage 9" pushed | — | commit history |
+
 ## Status
 
 - [x] Stage 1: static mockup
@@ -254,5 +285,6 @@ Details per stage are in the `ai_log/` folder.
 - [x] Stage 6: data from a mock API
 - [x] Stage 7: form and validation
 - [x] Stage 8: routing and detail page
-- [ ] Stage 9: own backend with Express
+- [x] Stage 9: own backend with Express
+- [ ] Stage 10: MariaDB and full CRUD
 

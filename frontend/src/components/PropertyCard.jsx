@@ -2,8 +2,13 @@ import { Link } from 'react-router-dom';
 import { STATUS_LABELS } from '../constants.js';
 import styles from './PropertyCard.module.css';
 
+const DEFAULT_POZA =
+    'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=80';
+
 export default function PropertyCard({ property, onToggle, onDelete }) {
     const isSold = Boolean(property.vandut || property.status === 'vandut');
+    const coverPhoto =
+        Array.isArray(property.poze) && property.poze[0] ? property.poze[0] : DEFAULT_POZA;
 
     return (
         <li
@@ -19,6 +24,7 @@ export default function PropertyCard({ property, onToggle, onDelete }) {
                     aria-label={`Marcheaza ${property.titlu}`}
                     data-testid="item-toggle"
                 />
+                <img className={styles.thumb} src={coverPhoto} alt={property.titlu} />
                 <div>
                     <Link
                         to={`/proprietati/${property.id}`}

@@ -65,6 +65,18 @@ export default function ProprietateDetaliuPage() {
             <h2 className={isSold ? styles.done : undefined} data-testid="detail-title">
                 {proprietate.titlu}
             </h2>
+            {Array.isArray(proprietate.poze) && proprietate.poze.length > 0 && (
+                <div className={styles.gallery}>
+                    {proprietate.poze.map((url, index) => (
+                        <img
+                            key={`${url}-${index}`}
+                            src={url}
+                            alt={`${proprietate.titlu} - poza ${index + 1}`}
+                            className={styles.photo}
+                        />
+                    ))}
+                </div>
+            )}
             <dl className={styles.fields}>
                 <dt>Status</dt>
                 <dd>
