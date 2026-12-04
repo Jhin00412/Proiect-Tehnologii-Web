@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { NavLink, Outlet } from 'react-router-dom';
 import styles from './Layout.module.css';
 
@@ -6,6 +7,17 @@ function navClass({ isActive }) {
 }
 
 export default function Layout() {
+    const [theme, setTheme] = useState(() => {
+        const savedTheme = window.localStorage.getItem('theme');
+        if (savedTheme === 'light' || savedTheme === 'dark') return savedTheme;
+        return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    });
+
+    useEffect(() => {
+        document.documentElement.dataset.theme = theme;
+        window.localStorage.setItem('theme', theme);
+    }, [theme]);
+
     return (
         <>
             <header className={styles.header}>
@@ -18,13 +30,23 @@ export default function Layout() {
                         <NavLink to="/despre" className={navClass}>
                             Despre
                         </NavLink>
+                        <button
+                            type="button"
+                            className={styles.themeToggle}
+                            onClick={() => setTheme((current) => current === 'dark' ? 'light' : 'dark')}
+                            aria-label={`Schimba la modul ${theme === 'dark' ? 'luminos' : 'intunecat'}`}
+                            aria-pressed={theme === 'dark'}
+                            data-testid="theme-toggle"
+                        >
+                            <span aria-hidden="true">{theme === 'dark' ? '☀' : '☾'}</span>
+                            {theme === 'dark' ? 'Mod luminos' : 'Mod intunecat'}
+                        </button>
                     </nav>
                 </div>
             </header>
             <main className={styles.main}>
                 <Outlet />
             </main>
-            <footer className={styles.footer}>Proiect Tehnologii Web - Doamne ajuta</footer>
         </>
     );
 }

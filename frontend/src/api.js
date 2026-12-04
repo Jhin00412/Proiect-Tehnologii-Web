@@ -16,6 +16,10 @@ export function fetchProprietati() {
     return request("/proprietati");
 }
 
+export function fetchCategorii() {
+    return request("/categorii");
+}
+
 export function fetchProprietate(id) {
     return request(`/proprietati/${id}`);
 }

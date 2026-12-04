@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react';
 import PropertyList from '../components/PropertyList.jsx';
 import PropertyForm from '../components/PropertyForm.jsx';
-import { createProprietate, deleteProprietate, fetchProprietati, updateProprietate } from '../api.js';
+import { createProprietate, deleteProprietate, fetchCategorii, fetchProprietati, updateProprietate } from '../api.js';
 import styles from './ProprietatiPage.module.css';
 
 export default function ProprietatiPage() {
     const [properties, setProperties] = useState([]);
+    const [categorii, setCategorii] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
 
@@ -14,9 +15,10 @@ export default function ProprietatiPage() {
 
         async function load() {
             try {
-                const data = await fetchProprietati();
+                const [data, categoryData] = await Promise.all([fetchProprietati(), fetchCategorii()]);
                 if (!ignore) {
                     setProperties(data);
+                    setCategorii(categoryData);
                 }
             } catch (err) {
                 if (!ignore) {
@@ -75,7 +77,7 @@ export default function ProprietatiPage() {
         <div className={styles.grid}>
             <section className="panel">
                 <h2>Adauga anunt</h2>
-                <PropertyForm onAdd={handleAdd} />
+                <PropertyForm onAdd={handleAdd} categorii={categorii} />
             </section>
             <section className="panel">
                 <h2>Anunturile mele</h2>

@@ -16,16 +16,19 @@ export default function PropertyCard({ property, onToggle, onDelete }) {
             data-testid="item"
             data-id={property.id}
         >
-            <div className={styles.main}>
+            <div className={styles.media}>
                 <input
+                    className={styles.toggle}
                     type="checkbox"
                     checked={isSold}
                     onChange={() => onToggle(property.id)}
                     aria-label={`Marcheaza ${property.titlu}`}
                     data-testid="item-toggle"
                 />
-                <img className={styles.thumb} src={coverPhoto} alt={property.titlu} />
-                <div>
+                <img className={styles.photo} src={coverPhoto} alt={`Fotografie: ${property.titlu}`} />
+            </div>
+            <div className={styles.content}>
+                <div className={styles.heading}>
                     <Link
                         to={`/proprietati/${property.id}`}
                         className={styles.title}
@@ -36,19 +39,27 @@ export default function PropertyCard({ property, onToggle, onDelete }) {
                     <span className={`badge badge-${property.status}`}>
                         {STATUS_LABELS[property.status] || property.status}
                     </span>
-                    <span className={styles.meta}>
-                        {property.locatie} - {property.pret} EUR
-                    </span>
+                </div>
+                <p className={styles.description}>{property.descriere}</p>
+                <div className={styles.details}>
+                    <span className={styles.price}>{Number(property.pret).toLocaleString('ro-RO')} EUR</span>
+                    <span>{property.locatie}</span>
+                    <span>{property.categorie_nume || 'Fara categorie'}</span>
+                    <span>{property.suprafata} m²</span>
+                    <span>{property.camere} camere</span>
+                    <span>{property.tip_proprietate}</span>
+                </div>
+                <div className={styles.actions}>
+                    <button
+                        className="btn-danger"
+                        onClick={() => onDelete(property.id)}
+                        aria-label={`Sterge ${property.titlu}`}
+                        data-testid="item-delete"
+                    >
+                        Sterge
+                    </button>
                 </div>
             </div>
-            <button
-                className="btn-danger"
-                onClick={() => onDelete(property.id)}
-                aria-label={`Sterge ${property.titlu}`}
-                data-testid="item-delete"
-            >
-                Sterge
-            </button>
         </li>
     );
 }

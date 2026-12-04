@@ -2,7 +2,9 @@
   "resource": "proprietati",
   "title": "titlu",
   "done": "vandut",
+  "categories": "categorii",
   "sample": {
-    "tip_proprietate": "apartament"
+    "tip_proprietate": "apartament",
+    "categorie_id": 1
   }
 }

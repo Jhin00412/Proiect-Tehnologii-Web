@@ -275,8 +275,43 @@ Details per stage are in the `ai_log/` folder.
 | S9-R6 | README Stage 9 section + AI log | `README.md`, `ai_log/etapa-09.md` | read |
 | S9-R7 | commit "Stage 9" pushed | — | commit history |
 
-## Status
+## Stage 10: MariaDB and full CRUD
 
+MariaDB runs in Docker Compose and stores properties, categories, and users. The Express API uses a connection pool, parameterized SQL, and a `LEFT JOIN` for category names. The detail page reuses the property form for editing and supports deletion. The demo user is fixed until authentication is added in Stage 11.
+
+For local development, the MariaDB application user's password is `12345688` in both example environment files. The MariaDB root password remains configured separately in the root `.env`.
+
+### How to run
+
+```sh
+cp .env.example .env
+# Set the private passwords in .env, then:
+docker compose up -d
+
+# Terminal 1, from the repository root:
+cd backend && cp .env.example .env && npm install && npm start
+
+# Terminal 2, from the repository root:
+cd frontend && npm install && npm run dev
+```
+
+Reset the database and restore its sample rows with `docker compose down -v` followed by `docker compose up -d`. A normal `docker compose down` preserves the database volume.
+
+### Checklist Etapa 10
+
+| ID | Requirement | Where | How to check |
+|---|---|---|---|
+| S10-R1 | Three related tables with primary and foreign keys | `database/schema.sql` | Inspect schema and `SHOW TABLES` |
+| S10-R2 | Records persist across API and DB restarts | `docker-compose.yml` volume | Add a property, restart, reload |
+| S10-R3 | Category name comes from a `LEFT JOIN` | `backend/src/routes/proprietati.js` | Open the list |
+| S10-R4 | Add, edit, toggle, and delete work in the UI | `frontend/src/pages/ProprietateDetaliuPage.jsx` | Use the list and detail page |
+| S10-R5 | Client values are parameterized | `backend/src/routes/proprietati.js` | Inspect queries for `?` placeholders |
+| S10-R6 | `.env` is ignored and app connects as a non-root user | `.gitignore`, `backend/.env.example` | Check tracked files and DB settings |
+| S10-R7 | Compose starts the DB and `down -v` resets sample data | `docker-compose.yml`, `database/schema.sql` | Run both Compose commands |
+| S10-R8 | Stage section and AI log are present | `README.md`, `ai_log/etapa-10.md` | Read |
+| S10-R9 | Stage 10 commit is published | — | Check commit history after push |
+
+## Status
 - [x] Stage 1: static mockup
 - [x] Stage 2: data logic in JavaScript
 - [x] Stage 3: Vite and React project
@@ -286,5 +321,6 @@ Details per stage are in the `ai_log/` folder.
 - [x] Stage 7: form and validation
 - [x] Stage 8: routing and detail page
 - [x] Stage 9: own backend with Express
-- [ ] Stage 10: MariaDB and full CRUD
+- [x] Stage 10: MariaDB and full CRUD
+- [ ] Stage 11: authentication with JWT
 

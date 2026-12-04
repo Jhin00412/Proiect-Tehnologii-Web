@@ -1,22 +1,27 @@
 import { useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
-import { fetchProprietate } from '../api.js';
+import { Link, useNavigate, useParams } from 'react-router-dom';
+import { deleteProprietate, fetchCategorii, fetchProprietate, updateProprietate } from '../api.js';
+import PropertyForm from '../components/PropertyForm.jsx';
 import { STATUS_LABELS } from '../constants.js';
 import styles from './ProprietateDetaliuPage.module.css';
 
 export default function ProprietateDetaliuPage() {
     const { id } = useParams();
+    const navigate = useNavigate();
     const [proprietate, setProprietate] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
+    const [categorii, setCategorii] = useState([]);
+    const [editare, setEditare] = useState(false);
 
     useEffect(() => {
         let ignore = false;
 
-        fetchProprietate(id)
-            .then((data) => {
+        Promise.all([fetchProprietate(id), fetchCategorii()])
+            .then(([data, categories]) => {
                 if (!ignore) {
                     setProprietate(data);
+                    setCategorii(categories);
                     setError(null);
                 }
             })
@@ -36,6 +41,27 @@ export default function ProprietateDetaliuPage() {
         };
     }, [id]);
 
+    async function handleSave(values) {
+        try {
+            setProprietate(await updateProprietate(proprietate.id, values));
+            setEditare(false);
+            setError(null);
+        } catch (err) {
+            setError(err.message);
+            throw err;
+        }
+    }
+
+    async function handleDelete() {
+        if (!window.confirm(`Stergi „${proprietate.titlu}”?`)) return;
+        try {
+            await deleteProprietate(proprietate.id);
+            navigate('/');
+        } catch (err) {
+            setError(err.message);
+        }
+    }
+
     if (loading) {
         return (
             <p className="info" data-testid="loading">
@@ -44,7 +70,7 @@ export default function ProprietateDetaliuPage() {
         );
     }
 
-    if (error) {
+    if (error && !proprietate) {
         return (
             <section className="panel">
                 <p className="error" data-testid="error">
@@ -57,11 +83,21 @@ export default function ProprietateDetaliuPage() {
 
     const isSold = Boolean(proprietate.vandut || proprietate.status === 'vandut');
 
+    if (editare) {
+        return <section className={`panel ${styles.detail}`} data-testid="detail">
+            <Link to="/" className={styles.back}>Inapoi la lista</Link>
+            <h2>Editeaza anuntul</h2>
+            <PropertyForm categorii={categorii} initial={proprietate} onSubmit={handleSave} submitLabel="Salveaza" arataStatus />
+            <button type="button" className={styles.cancel} onClick={() => setEditare(false)}>Renunta</button>
+        </section>;
+    }
+
     return (
         <section className={`panel ${styles.detail}`} data-testid="detail">
             <Link to="/" className={styles.back}>
                 Inapoi la lista
             </Link>
+            <p className={styles.category}>{proprietate.categorie_nume ?? 'Fara categorie'}</p>
             <h2 className={isSold ? styles.done : undefined} data-testid="detail-title">
                 {proprietate.titlu}
             </h2>
@@ -98,9 +134,16 @@ export default function ProprietateDetaliuPage() {
                 <dd>{proprietate.descriere}</dd>
                 <dt>Data publicarii</dt>
                 <dd>{proprietate.data_publicarii}</dd>
+                <dt>Creat la</dt>
+                <dd>{proprietate.created_at ? new Date(proprietate.created_at).toLocaleString('ro-RO') : proprietate.data_publicarii}</dd>
                 <dt>ID</dt>
                 <dd>{proprietate.id}</dd>
             </dl>
+            {error && <p className="error" data-testid="error">{error}</p>}
+            <div className={styles.actions}>
+                <button type="button" className="btn" onClick={() => setEditare(true)} data-testid="detail-edit">Editeaza</button>
+                <button type="button" className="btn-danger" onClick={handleDelete} data-testid="detail-delete">Sterge</button>
+            </div>
         </section>
     );
 }

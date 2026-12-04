@@ -1,177 +1,117 @@
 import { Router } from "express";
+import { pool } from "../db.js";
 import { parseId, valideazaProprietate } from "../validation.js";
 
 const router = Router();
+const DEMO_USER_ID = 1;
+const SELECT_PROPRIETATE = `
+    SELECT p.id, p.titlu, p.descriere, p.pret, p.suprafata, p.camere,
+           p.locatie, p.poze, p.tip_proprietate, p.status, p.vandut,
+           p.utilizator, p.data_publicarii, p.created_at, p.categorie_id,
+           c.cod AS categorie, c.nume AS categorie_nume
+    FROM proprietati p
+    LEFT JOIN categorii c ON c.id = p.categorie_id
+`;
 
-let proprietati = [
-    {
-        id: 1,
-        titlu: "Apartament 2 camere",
-        descriere: "Apartament modern, luminos, situat aproape de metrou si de zona centrala.",
-        pret: 89500,
-        suprafata: 52,
-        camere: 2,
-        locatie: "Eroilor, Bucuresti",
-        poze: [
-            "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=80",
-            "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=80",
-            "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1000&q=80"
-        ],
-        tip_proprietate: "apartament",
-        status: "activ",
-        vandut: false,
-        categorie: "vanzare",
-        utilizator: "Utilizator 1",
-        data_publicarii: "2026-10-01"
-    },
-    {
-        id: 2,
-        titlu: "Casa cu gradina",
-        descriere: "Casa spatioasa cu gradina proprie, potrivita pentru o familie.",
-        pret: 1100,
-        suprafata: 120,
-        camere: 4,
-        locatie: "Berceni, Bucuresti",
-        poze: [
-            "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=1000&q=80",
-            "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=1000&q=80",
-            "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=80"
-        ],
-        tip_proprietate: "casa",
-        status: "activ",
-        vandut: false,
-        categorie: "inchiriere",
-        utilizator: "Utilizator 2",
-        data_publicarii: "2026-10-02"
-    },
-    {
-        id: 3,
-        titlu: "Garsoniera Iancului",
-        descriere: "Garsoniera renovata complet, cu acces rapid la mijloacele de transport.",
-        pret: 62000,
-        suprafata: 34,
-        camere: 1,
-        locatie: "Iancului, Bucuresti",
-        poze: [
-            "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=1000&q=80",
-            "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1000&q=80",
-            "https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=1000&q=80"
-        ],
-        tip_proprietate: "garsoniera",
-        status: "vandut",
-        vandut: true,
-        categorie: "vanzare",
-        utilizator: "Utilizator 3",
-        data_publicarii: "2026-09-15"
-    },
-    {
-        id: 4,
-        titlu: "Apartament 3 camere",
-        descriere: "Apartament spatios in zona Tineretului, disponibil initial pentru licitatie.",
-        pret: 125000,
-        suprafata: 75,
-        camere: 3,
-        locatie: "Tineretului, Bucuresti",
-        poze: [
-            "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=80",
-            "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=80"
-        ],
-        tip_proprietate: "apartament",
-        status: "retras",
-        vandut: false,
-        categorie: "licitatie",
-        utilizator: "Utilizator 4",
-        data_publicarii: "2026-09-20"
-    },
-    {
-        id: 5,
-        titlu: "Vila moderna Pipera",
-        descriere: "Vila individuala cu finisaje premium, curte amenajata si garaj dublu.",
-        pret: 320000,
-        suprafata: 210,
-        camere: 5,
-        locatie: "Pipera, Bucuresti",
-        poze: [
-            "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=80",
-            "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1000&q=80"
-        ],
-        tip_proprietate: "casa",
-        status: "activ",
-        vandut: false,
-        categorie: "vanzare",
-        utilizator: "Utilizator 5",
-        data_publicarii: "2026-10-05"
-    },
-    {
-        id: 6,
-        titlu: "Studio Aviatiei",
-        descriere: "Studio cochet complet mobilat si utilat, pozitionat excelent langa parcul Herastrau.",
-        pret: 550,
-        suprafata: 40,
-        camere: 1,
-        locatie: "Aviatiei, Bucuresti",
-        poze: [
-            "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=1000&q=80",
-            "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=1000&q=80"
-        ],
-        tip_proprietate: "apartament",
-        status: "activ",
-        vandut: false,
-        categorie: "inchiriere",
-        utilizator: "Utilizator 6",
-        data_publicarii: "2026-10-08"
-    }
-];
-let nextId = 7;
+function mapProprietate(row) {
+    return {
+        ...row,
+        id: Number(row.id),
+        pret: Number(row.pret),
+        suprafata: Number(row.suprafata),
+        camere: Number(row.camere),
+        categorie_id: row.categorie_id == null ? null : Number(row.categorie_id),
+        vandut: Boolean(row.vandut),
+        poze: Array.isArray(row.poze) ? row.poze : JSON.parse(row.poze || "[]"),
+        data_publicarii: row.data_publicarii instanceof Date
+            ? row.data_publicarii.toISOString().slice(0, 10)
+            : String(row.data_publicarii).slice(0, 10)
+    };
+}
 
-function gasesteIndex(req, res) {
+async function getProprietate(id) {
+    const [rows] = await pool.query(`${SELECT_PROPRIETATE} WHERE p.id = ? AND p.user_id = ?`, [id, DEMO_USER_ID]);
+    return rows.length ? mapProprietate(rows[0]) : null;
+}
+
+async function loadProprietate(req, res) {
     const id = parseId(req.params.id);
     if (!id) {
         res.status(400).json({ error: "Id invalid" });
-        return -1;
+        return null;
     }
-    const index = proprietati.findIndex((p) => p.id === id);
-    if (index === -1) {
+    const proprietate = await getProprietate(id);
+    if (!proprietate) {
         res.status(404).json({ error: "Proprietatea nu exista" });
+        return null;
     }
-    return index;
+    return proprietate;
 }
 
-router.get("/", (req, res) => {
-    res.json(proprietati);
+router.get("/", async (_req, res) => {
+    const [rows] = await pool.query(
+        `${SELECT_PROPRIETATE} WHERE p.user_id = ? ORDER BY p.vandut ASC, p.created_at DESC, p.id DESC`,
+        [DEMO_USER_ID]
+    );
+    res.json(rows.map(mapProprietate));
 });
 
-router.get("/:id", (req, res) => {
-    const index = gasesteIndex(req, res);
-    if (index === -1) return;
-    res.json(proprietati[index]);
+router.get("/:id", async (req, res) => {
+    const proprietate = await loadProprietate(req, res);
+    if (proprietate) res.json(proprietate);
 });
 
-router.post("/", (req, res) => {
+router.post("/", async (req, res) => {
     const { erori, date } = valideazaProprietate(req.body ?? {});
-    if (erori.length > 0) {
-        return res.status(400).json({ error: erori.join("; ") });
-    }
-    const proprietate = { id: nextId++, ...date };
-    proprietati.push(proprietate);
-    res.status(201).json(proprietate);
+    if (erori.length) return res.status(400).json({ error: erori.join("; ") });
+    const categorieId = req.body?.categorie_id !== undefined ? date.categorie_id : (date.categorie
+        ? (await pool.query("SELECT id FROM categorii WHERE cod = ?", [date.categorie]))[0][0]?.id ?? null
+        : null);
+    const [result] = await pool.query(
+        `INSERT INTO proprietati
+         (user_id, categorie_id, titlu, descriere, pret, suprafata, camere, locatie, poze,
+          tip_proprietate, status, vandut, utilizator, data_publicarii)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        [DEMO_USER_ID, categorieId, date.titlu, date.descriere, date.pret, date.suprafata,
+            date.camere, date.locatie, JSON.stringify(date.poze), date.tip_proprietate,
+            date.status, date.vandut, date.utilizator, date.data_publicarii]
+    );
+    res.status(201).json(await getProprietate(result.insertId));
 });
 
-router.patch("/:id", (req, res) => {
-    const index = gasesteIndex(req, res);
-    if (index === -1) return;
+router.patch("/:id", async (req, res) => {
+    const existing = await loadProprietate(req, res);
+    if (!existing) return;
     const { erori, date } = valideazaProprietate(req.body ?? {}, { partial: true });
-    if (erori.length > 0) {
-        return res.status(400).json({ error: erori.join("; ") });
+    if (erori.length) return res.status(400).json({ error: erori.join("; ") });
+    if (date.categorie !== undefined && date.categorie_id === undefined) {
+        const [rows] = await pool.query("SELECT id FROM categorii WHERE cod = ?", [date.categorie]);
+        date.categorie_id = rows[0]?.id ?? null;
     }
-    proprietati[index] = { ...proprietati[index], ...date };
-    res.json(proprietati[index]);
+    if (date.vandut !== undefined && date.status === undefined) {
+        date.status = date.vandut ? "vandut" : "activ";
+    } else if (date.status !== undefined && date.vandut === undefined) {
+        date.vandut = date.status === "vandut";
+    }
+    if (date.poze) date.poze = JSON.stringify(date.poze);
+    const columns = {
+        categorie_id: "categorie_id", titlu: "titlu", descriere: "descriere", pret: "pret",
+        suprafata: "suprafata", camere: "camere", locatie: "locatie", poze: "poze",
+        tip_proprietate: "tip_proprietate", status: "status", vandut: "vandut",
+        utilizator: "utilizator", data_publicarii: "data_publicarii"
+    };
+    const fields = Object.keys(date).filter((key) => columns[key]);
+    if (!fields.length) return res.status(400).json({ error: "Nimic de actualizat" });
+    const set = fields.map((key) => `${columns[key]} = ?`).join(", ");
+    await pool.query(`UPDATE proprietati SET ${set} WHERE id = ? AND user_id = ?`,
+        [...fields.map((key) => date[key]), existing.id, DEMO_USER_ID]);
+    res.json(await getProprietate(existing.id));
 });
 
-router.delete("/:id", (req, res) => {
-    const index = gasesteIndex(req, res);
-    if (index === -1) return;
-    proprietati.splice(index, 1);
+router.delete("/:id", async (req, res) => {
+    const existing = await loadProprietate(req, res);
+    if (!existing) return;
+    await pool.query("DELETE FROM proprietati WHERE id = ? AND user_id = ?", [existing.id, DEMO_USER_ID]);
     res.status(204).end();
 });
 

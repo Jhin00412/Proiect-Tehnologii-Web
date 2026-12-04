@@ -59,6 +59,15 @@ export function valideazaProprietate(body, { partial = false } = {}) {
         }
     }
 
+    if (!partial || body.categorie_id !== undefined) {
+        const categorieId = body.categorie_id == null ? null : Number(body.categorie_id);
+        if (categorieId !== null && (!Number.isInteger(categorieId) || categorieId <= 0)) {
+            erori.push("categorie_id trebuie sa fie un id valid sau null");
+        } else {
+            date.categorie_id = categorieId;
+        }
+    }
+
     if (!partial || body.pret !== undefined) {
         const pret = body.pret === undefined ? 85000 : Number(body.pret);
         if (!Number.isFinite(pret) || pret <= 0) {
