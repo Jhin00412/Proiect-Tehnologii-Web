@@ -327,15 +327,15 @@ Details per stage are in the `ai_log/` folder.
 
 | ID | Requirement | Where (permalink) | How to check |
 |---|---|---|---|
-| S11-R1 | register creates an account; password stored only as a bcrypt hash | [backend/src/routes/auth.js](backend/src/routes/auth.js) | SELECT parola_hash FROM users |
-| S11-R2 | wrong login returns 401 with a message that does not say what was wrong | [backend/src/routes/auth.js](backend/src/routes/auth.js) | wrong password, unknown email |
-| S11-R3 | protected route returns 401 without token | [backend/src/app.js](backend/src/app.js), [backend/src/middleware/auth.js](backend/src/middleware/auth.js) | curl without header |
-| S11-R4 | two users see different lists | [backend/src/routes/proprietati.js](backend/src/routes/proprietati.js) | log in as Ana, then Bogdan |
-| S11-R5 | another user's item gives 404 on read, update and delete | [backend/src/routes/proprietati.js](backend/src/routes/proprietati.js) | curl with Ana's token on Bogdan's id |
-| S11-R6 | user_id comes only from req.user.id | [backend/src/routes/proprietati.js](backend/src/routes/proprietati.js) | search for DEMO_USER_ID, req.body.user_id |
-| S11-R7 | refresh keeps the session, logout closes it | [frontend/src/auth/AuthContext.jsx](frontend/src/auth/AuthContext.jsx), [frontend/src/components/Layout.jsx](frontend/src/components/Layout.jsx) | refresh, then Iesire |
-| S11-R8 | README Stage 11 section + AI log | [README.md](README.md), [ai_log/etapa-11.md](ai_log/etapa-11.md) | read |
-| S11-R9 | commit "Stage 11" pushed | commit history | commit history |
+| S11-R1 | register creates an account; password stored only as a bcrypt hash | [backend/src/routes/auth.js](https://github.com/Jhin00412/Proiect-Tehnologii-Web/blob/f42df652df0e986a3415b792d667f5d4ca0303da/backend/src/routes/auth.js#L25-L54) | SELECT parola_hash FROM users |
+| S11-R2 | wrong login returns 401 with a message that does not say what was wrong | [backend/src/routes/auth.js](https://github.com/Jhin00412/Proiect-Tehnologii-Web/blob/f42df652df0e986a3415b792d667f5d4ca0303da/backend/src/routes/auth.js#L56-L71) | wrong password, unknown email |
+| S11-R3 | protected route returns 401 without token | [backend/src/app.js](https://github.com/Jhin00412/Proiect-Tehnologii-Web/blob/f42df652df0e986a3415b792d667f5d4ca0303da/backend/src/app.js#L17), [backend/src/middleware/auth.js](https://github.com/Jhin00412/Proiect-Tehnologii-Web/blob/f42df652df0e986a3415b792d667f5d4ca0303da/backend/src/middleware/auth.js#L3-L17) | curl without header |
+| S11-R4 | two users see different lists | [backend/src/routes/proprietati.js](https://github.com/Jhin00412/Proiect-Tehnologii-Web/blob/f42df652df0e986a3415b792d667f5d4ca0303da/backend/src/routes/proprietati.js#L50-L56) | log in as Ana, then Bogdan |
+| S11-R5 | another user's item gives 404 on read, update and delete | [backend/src/routes/proprietati.js](https://github.com/Jhin00412/Proiect-Tehnologii-Web/blob/f42df652df0e986a3415b792d667f5d4ca0303da/backend/src/routes/proprietati.js#L36-L48) | curl with Ana's token on Bogdan's id |
+| S11-R6 | user_id comes only from req.user.id | [backend/src/routes/proprietati.js](https://github.com/Jhin00412/Proiect-Tehnologii-Web/blob/f42df652df0e986a3415b792d667f5d4ca0303da/backend/src/routes/proprietati.js#L31-L116) | search for DEMO_USER_ID, req.body.user_id |
+| S11-R7 | refresh keeps the session, logout closes it | [frontend/src/auth/AuthContext.jsx](https://github.com/Jhin00412/Proiect-Tehnologii-Web/blob/f42df652df0e986a3415b792d667f5d4ca0303da/frontend/src/auth/AuthContext.jsx#L1-L42), [frontend/src/components/Layout.jsx](https://github.com/Jhin00412/Proiect-Tehnologii-Web/blob/f42df652df0e986a3415b792d667f5d4ca0303da/frontend/src/components/Layout.jsx#L25-L58) | refresh, then Iesire |
+| S11-R8 | README Stage 11 section + AI log | [README.md](https://github.com/Jhin00412/Proiect-Tehnologii-Web/blob/f42df652df0e986a3415b792d667f5d4ca0303da/README.md) - [ai_log/etapa-11.md](https://github.com/Jhin00412/Proiect-Tehnologii-Web/blob/f42df652df0e986a3415b792d667f5d4ca0303da/ai_log/etapa-11.md) | read |
+| S11-R9 | commit "Stage 11" pushed | [Stage 11 commit](https://github.com/Jhin00412/Proiect-Tehnologii-Web/commit/f42df652df0e986a3415b792d667f5d4ca0303da) | commit history |
 
 ## Status
 - [x] Stage 1: static mockup
