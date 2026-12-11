@@ -311,6 +311,32 @@ Reset the database and restore its sample rows with `docker compose down -v` fol
 | S10-R8 | Stage section and AI log are present | `README.md`, `ai_log/etapa-10.md` | Read |
 | S10-R9 | Stage 10 commit is published | — | Check commit history after push |
 
+## Stage 11: authentication
+
+Register and login with hashed passwords (`bcryptjs`) and JWT. Every property belongs to a user, and the user id always comes from the token (`req.user.id`), never from the request body. Demo accounts: `ana@imobiliare.local` and `bogdan@imobiliare.local`, password `parola123`.
+
+## AI usage
+
+| Tool | Used for |
+| --- | --- |
+| Google Antigravity / Gemini | Implementare autentificare JWT in backend (`auth.js`, `middleware/auth.js`, `server.js`, `app.js`, regula de proprietate `req.user.id` in `proprietati.js`), actualizare `database/schema.sql` cu doi utilizatori demo, si adaugare `AuthContext`, `ProtectedRoute`, `LoginPage`, `RegisterPage`, header autentificare si interceptare 401 in frontend; see [ai_log/etapa-11.md](ai_log/etapa-11.md). |
+
+Details per stage are in the `ai_log/` folder.
+
+### Checklist Etapa 11
+
+| ID | Requirement | Where (permalink) | How to check |
+|---|---|---|---|
+| S11-R1 | register creates an account; password stored only as a bcrypt hash | [backend/src/routes/auth.js](backend/src/routes/auth.js) | SELECT parola_hash FROM users |
+| S11-R2 | wrong login returns 401 with a message that does not say what was wrong | [backend/src/routes/auth.js](backend/src/routes/auth.js) | wrong password, unknown email |
+| S11-R3 | protected route returns 401 without token | [backend/src/app.js](backend/src/app.js), [backend/src/middleware/auth.js](backend/src/middleware/auth.js) | curl without header |
+| S11-R4 | two users see different lists | [backend/src/routes/proprietati.js](backend/src/routes/proprietati.js) | log in as Ana, then Bogdan |
+| S11-R5 | another user's item gives 404 on read, update and delete | [backend/src/routes/proprietati.js](backend/src/routes/proprietati.js) | curl with Ana's token on Bogdan's id |
+| S11-R6 | user_id comes only from req.user.id | [backend/src/routes/proprietati.js](backend/src/routes/proprietati.js) | search for DEMO_USER_ID, req.body.user_id |
+| S11-R7 | refresh keeps the session, logout closes it | [frontend/src/auth/AuthContext.jsx](frontend/src/auth/AuthContext.jsx), [frontend/src/components/Layout.jsx](frontend/src/components/Layout.jsx) | refresh, then Iesire |
+| S11-R8 | README Stage 11 section + AI log | [README.md](README.md), [ai_log/etapa-11.md](ai_log/etapa-11.md) | read |
+| S11-R9 | commit "Stage 11" pushed | commit history | commit history |
+
 ## Status
 - [x] Stage 1: static mockup
 - [x] Stage 2: data logic in JavaScript
@@ -322,5 +348,6 @@ Reset the database and restore its sample rows with `docker compose down -v` fol
 - [x] Stage 8: routing and detail page
 - [x] Stage 9: own backend with Express
 - [x] Stage 10: MariaDB and full CRUD
-- [ ] Stage 11: authentication with JWT
+- [x] Stage 11: authentication with JWT
+- [ ] Stage 12: Docker Compose
 

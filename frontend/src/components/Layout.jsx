@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { NavLink, Outlet } from 'react-router-dom';
+import { NavLink, Outlet, useNavigate } from 'react-router-dom';
+import { useAuth } from '../auth/useAuth.js';
 import styles from './Layout.module.css';
 
 function navClass({ isActive }) {
@@ -7,6 +8,8 @@ function navClass({ isActive }) {
 }
 
 export default function Layout() {
+    const { user, logout } = useAuth();
+    const navigate = useNavigate();
     const [theme, setTheme] = useState(() => {
         const savedTheme = window.localStorage.getItem('theme');
         if (savedTheme === 'light' || savedTheme === 'dark') return savedTheme;
@@ -18,18 +21,47 @@ export default function Layout() {
         window.localStorage.setItem('theme', theme);
     }, [theme]);
 
+    function handleLogout() {
+        logout();
+        navigate('/login');
+    }
+
     return (
         <>
             <header className={styles.header}>
                 <div className={styles.inner}>
                     <span className={styles.logo}>Real Estate Bucharest</span>
                     <nav className={styles.nav} data-testid="nav">
-                        <NavLink to="/" end className={navClass}>
-                            Proprietati
-                        </NavLink>
+                        {user && (
+                            <NavLink to="/" end className={navClass}>
+                                Proprietati
+                            </NavLink>
+                        )}
                         <NavLink to="/despre" className={navClass}>
                             Despre
                         </NavLink>
+                        {user ? (
+                            <>
+                                <span className={styles.user}>{user.nume}</span>
+                                <button
+                                    type="button"
+                                    className={styles.logout}
+                                    onClick={handleLogout}
+                                    data-testid="logout"
+                                >
+                                    Iesire
+                                </button>
+                            </>
+                        ) : (
+                            <>
+                                <NavLink to="/login" className={navClass}>
+                                    Autentificare
+                                </NavLink>
+                                <NavLink to="/register" className={navClass}>
+                                    Cont nou
+                                </NavLink>
+                            </>
+                        )}
                         <button
                             type="button"
                             className={styles.themeToggle}

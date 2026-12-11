@@ -3,7 +3,6 @@ import { pool } from "../db.js";
 import { parseId, valideazaProprietate } from "../validation.js";
 
 const router = Router();
-const DEMO_USER_ID = 1;
 const SELECT_PROPRIETATE = `
     SELECT p.id, p.titlu, p.descriere, p.pret, p.suprafata, p.camere,
            p.locatie, p.poze, p.tip_proprietate, p.status, p.vandut,
@@ -29,8 +28,8 @@ function mapProprietate(row) {
     };
 }
 
-async function getProprietate(id) {
-    const [rows] = await pool.query(`${SELECT_PROPRIETATE} WHERE p.id = ? AND p.user_id = ?`, [id, DEMO_USER_ID]);
+async function getProprietate(id, userId) {
+    const [rows] = await pool.query(`${SELECT_PROPRIETATE} WHERE p.id = ? AND p.user_id = ?`, [id, userId]);
     return rows.length ? mapProprietate(rows[0]) : null;
 }
 
@@ -40,7 +39,7 @@ async function loadProprietate(req, res) {
         res.status(400).json({ error: "Id invalid" });
         return null;
     }
-    const proprietate = await getProprietate(id);
+    const proprietate = await getProprietate(id, req.user.id);
     if (!proprietate) {
         res.status(404).json({ error: "Proprietatea nu exista" });
         return null;
@@ -48,10 +47,10 @@ async function loadProprietate(req, res) {
     return proprietate;
 }
 
-router.get("/", async (_req, res) => {
+router.get("/", async (req, res) => {
     const [rows] = await pool.query(
         `${SELECT_PROPRIETATE} WHERE p.user_id = ? ORDER BY p.vandut ASC, p.created_at DESC, p.id DESC`,
-        [DEMO_USER_ID]
+        [req.user.id]
     );
     res.json(rows.map(mapProprietate));
 });
@@ -72,11 +71,11 @@ router.post("/", async (req, res) => {
          (user_id, categorie_id, titlu, descriere, pret, suprafata, camere, locatie, poze,
           tip_proprietate, status, vandut, utilizator, data_publicarii)
          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-        [DEMO_USER_ID, categorieId, date.titlu, date.descriere, date.pret, date.suprafata,
+        [req.user.id, categorieId, date.titlu, date.descriere, date.pret, date.suprafata,
             date.camere, date.locatie, JSON.stringify(date.poze), date.tip_proprietate,
             date.status, date.vandut, date.utilizator, date.data_publicarii]
     );
-    res.status(201).json(await getProprietate(result.insertId));
+    res.status(201).json(await getProprietate(result.insertId, req.user.id));
 });
 
 router.patch("/:id", async (req, res) => {
@@ -104,14 +103,14 @@ router.patch("/:id", async (req, res) => {
     if (!fields.length) return res.status(400).json({ error: "Nimic de actualizat" });
     const set = fields.map((key) => `${columns[key]} = ?`).join(", ");
     await pool.query(`UPDATE proprietati SET ${set} WHERE id = ? AND user_id = ?`,
-        [...fields.map((key) => date[key]), existing.id, DEMO_USER_ID]);
-    res.json(await getProprietate(existing.id));
+        [...fields.map((key) => date[key]), existing.id, req.user.id]);
+    res.json(await getProprietate(existing.id, req.user.id));
 });
 
 router.delete("/:id", async (req, res) => {
     const existing = await loadProprietate(req, res);
     if (!existing) return;
-    await pool.query("DELETE FROM proprietati WHERE id = ? AND user_id = ?", [existing.id, DEMO_USER_ID]);
+    await pool.query("DELETE FROM proprietati WHERE id = ? AND user_id = ?", [existing.id, req.user.id]);
     res.status(204).end();
 });
 
