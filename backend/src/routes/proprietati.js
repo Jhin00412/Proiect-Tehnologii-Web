@@ -3,14 +3,6 @@ import { pool } from "../db.js";
 import { parseId, valideazaProprietate } from "../validation.js";
 
 const router = Router();
-const SELECT_PROPRIETATE = `
-    SELECT p.id, p.titlu, p.descriere, p.pret, p.suprafata, p.camere,
-           p.locatie, p.poze, p.tip_proprietate, p.status, p.vandut,
-           p.utilizator, p.data_publicarii, p.created_at, p.categorie_id,
-           c.cod AS categorie, c.nume AS categorie_nume
-    FROM proprietati p
-    LEFT JOIN categorii c ON c.id = p.categorie_id
-`;
 
 function mapProprietate(row) {
     return {
@@ -29,7 +21,16 @@ function mapProprietate(row) {
 }
 
 async function getProprietate(id, userId) {
-    const [rows] = await pool.query(`${SELECT_PROPRIETATE} WHERE p.id = ? AND p.user_id = ?`, [id, userId]);
+    const [rows] = await pool.query(
+        `SELECT p.id, p.titlu, p.descriere, p.pret, p.suprafata, p.camere,
+                p.locatie, p.poze, p.tip_proprietate, p.status, p.vandut,
+                p.utilizator, p.data_publicarii, p.created_at, p.categorie_id,
+                c.cod AS categorie, c.nume AS categorie_nume
+         FROM proprietati p
+         LEFT JOIN categorii c ON c.id = p.categorie_id
+         WHERE p.id = ? AND p.user_id = ?`,
+        [id, userId]
+    );
     return rows.length ? mapProprietate(rows[0]) : null;
 }
 
@@ -49,7 +50,14 @@ async function loadProprietate(req, res) {
 
 router.get("/", async (req, res) => {
     const [rows] = await pool.query(
-        `${SELECT_PROPRIETATE} WHERE p.user_id = ? ORDER BY p.vandut ASC, p.created_at DESC, p.id DESC`,
+        `SELECT p.id, p.titlu, p.descriere, p.pret, p.suprafata, p.camere,
+                p.locatie, p.poze, p.tip_proprietate, p.status, p.vandut,
+                p.utilizator, p.data_publicarii, p.created_at, p.categorie_id,
+                c.cod AS categorie, c.nume AS categorie_nume
+         FROM proprietati p
+         LEFT JOIN categorii c ON c.id = p.categorie_id
+         WHERE p.user_id = ?
+         ORDER BY p.vandut ASC, p.created_at DESC, p.id DESC`,
         [req.user.id]
     );
     res.json(rows.map(mapProprietate));
@@ -92,18 +100,21 @@ router.patch("/:id", async (req, res) => {
     } else if (date.status !== undefined && date.vandut === undefined) {
         date.vandut = date.status === "vandut";
     }
-    if (date.poze) date.poze = JSON.stringify(date.poze);
-    const columns = {
-        categorie_id: "categorie_id", titlu: "titlu", descriere: "descriere", pret: "pret",
-        suprafata: "suprafata", camere: "camere", locatie: "locatie", poze: "poze",
-        tip_proprietate: "tip_proprietate", status: "status", vandut: "vandut",
-        utilizator: "utilizator", data_publicarii: "data_publicarii"
-    };
-    const fields = Object.keys(date).filter((key) => columns[key]);
-    if (!fields.length) return res.status(400).json({ error: "Nimic de actualizat" });
-    const set = fields.map((key) => `${columns[key]} = ?`).join(", ");
-    await pool.query(`UPDATE proprietati SET ${set} WHERE id = ? AND user_id = ?`,
-        [...fields.map((key) => date[key]), existing.id, req.user.id]);
+    const merged = { ...existing, ...date };
+    const pozeJson = JSON.stringify(Array.isArray(merged.poze) ? merged.poze : existing.poze);
+    if (Object.keys(date).length === 0) return res.status(400).json({ error: "Nimic de actualizat" });
+    await pool.query(
+        `UPDATE proprietati
+         SET categorie_id = ?, titlu = ?, descriere = ?, pret = ?, suprafata = ?,
+             camere = ?, locatie = ?, poze = ?, tip_proprietate = ?, status = ?,
+             vandut = ?, utilizator = ?, data_publicarii = ?
+         WHERE id = ? AND user_id = ?`,
+        [
+            merged.categorie_id, merged.titlu, merged.descriere, merged.pret, merged.suprafata,
+            merged.camere, merged.locatie, pozeJson, merged.tip_proprietate, merged.status,
+            merged.vandut, merged.utilizator, merged.data_publicarii, existing.id, req.user.id
+        ]
+    );
     res.json(await getProprietate(existing.id, req.user.id));
 });
 

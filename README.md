@@ -39,13 +39,13 @@ Sample data used across all stages:
 
 | Tool | Used for |
 | --- | --- |
-| ChatGPT | Definire set de date pentru test; see [ai_log/etapa-01.md](ai_log/etapa-01.md). |
+| ChatGPT | Definire set de date pentru test; see [ai-log/etapa-01.md](ai-log/etapa-01.md). |
 
 | ID | Requirement | Where (permalink) | How to check |
 |---|---|---|---|
 | S1-R1 | README: description, fields, sample data, how to run | [README.md](https://github.com/Jhin00412/Proiect-Tehnologii-Web/blob/bca6a1720fc13b3876236d7118c5a0e3874a7cf7/README.md#L1-L105) | Read |
 | S1-R2 | AI usage section | [README.md](https://github.com/Jhin00412/Proiect-Tehnologii-Web/blob/bca6a1720fc13b3876236d7118c5a0e3874a7cf7/README.md#L1-L105) | Read |
-| S1-R3 | AI log for stage 1 | [ai_log/etapa-01.md](https://github.com/Jhin00412/Proiect-Tehnologii-Web/blob/bca6a1720fc13b3876236d7118c5a0e3874a7cf7/ai_log/etapa-01.md#L1-L84) | Read |
+| S1-R3 | AI log for stage 1 | [ai-log/etapa-01.md](https://github.com/Jhin00412/Proiect-Tehnologii-Web/blob/bca6a1720fc13b3876236d7118c5a0e3874a7cf7/ai_log/etapa-01.md#L1-L84) | Read |
 | S1-R4 | Header, form (text + select), 3 cards with own data | [index.html](https://github.com/Jhin00412/Proiect-Tehnologii-Web/blob/ee5223c54cf586966707c72d616cda7bcfcf0f20/index.html#L12-L230) | Open the page |
 | S1-R5 | Finished card looks different | [style.css](https://github.com/Jhin00412/Proiect-Tehnologii-Web/blob/ee5223c54cf586966707c72d616cda7bcfcf0f20/style.css#L445-L454) | Look at the sold card |
 | S1-R6 | 2 columns on desktop, 1 under 700px | [style.css](https://github.com/Jhin00412/Proiect-Tehnologii-Web/blob/ee5223c54cf586966707c72d616cda7bcfcf0f20/style.css#L490-L539) | Resize below 700px |
@@ -62,7 +62,7 @@ separate from the DOM.
 
 | Tool | Used for |
 | --- | --- |
-| ChatGPT | Set de date pentru a testa functia `adaugaAnunt`; see [ai_log/etapa-02.md](ai_log/etapa-02.md). |
+| ChatGPT | Set de date pentru a testa functia `adaugaAnunt`; see [ai-log/etapa-02.md](ai-log/etapa-02.md). |
 
 | ID | Requirement | Where (permalink) | How to check |
 |---|---|---|---|
@@ -71,7 +71,7 @@ separate from the DOM.
 | S2-R3 | List, count, search, add, toggle and delete | [proprietati.js](https://github.com/Jhin00412/Proiect-Tehnologii-Web/blob/fabfbc374dd55f72b99bcfe46afcc7400ec4623d/proprietati.js#L97-L295) | Inspect console output |
 | S2-R4 | Add rejects empty name and invalid tag | [proprietati.js](https://github.com/Jhin00412/Proiect-Tehnologii-Web/blob/fabfbc374dd55f72b99bcfe46afcc7400ec4623d/proprietati.js#L127-L271) | Check the validation messages |
 | S2-R5 | Original array unchanged after add | [proprietati.js](https://github.com/Jhin00412/Proiect-Tehnologii-Web/blob/fabfbc374dd55f72b99bcfe46afcc7400ec4623d/proprietati.js#L324-L345) | Compare new and original list lengths |
-| S2-R6 | README Stage 2 section and AI log | [README.md](https://github.com/Jhin00412/Proiect-Tehnologii-Web/blob/bca6a1720fc13b3876236d7118c5a0e3874a7cf7/README.md#L1-L105) - [ai_log/etapa-02.md](https://github.com/Jhin00412/Proiect-Tehnologii-Web/blob/bca6a1720fc13b3876236d7118c5a0e3874a7cf7/ai_log/etapa-02.md#L1-L292) | Read |
+| S2-R6 | README Stage 2 section and AI log | [README.md](https://github.com/Jhin00412/Proiect-Tehnologii-Web/blob/bca6a1720fc13b3876236d7118c5a0e3874a7cf7/README.md#L1-L105) - [ai-log/etapa-02.md](https://github.com/Jhin00412/Proiect-Tehnologii-Web/blob/bca6a1720fc13b3876236d7118c5a0e3874a7cf7/ai_log/etapa-02.md#L1-L292) | Read |
 | S2-R7 | Stage 2 commit pushed | [Stage 2 commit](https://github.com/Jhin00412/Proiect-Tehnologii-Web/commit/fabfbc374dd55f72b99bcfe46afcc7400ec4623d) | Check commit history |
 
 ## Stage 3: Vite and React project
@@ -100,7 +100,7 @@ Open the address printed in the terminal (usually http://localhost:5173).
 
 | Tool | Used for |
 | --- | --- |
-| Not used; see [ai_log/etapa-03.md](ai_log/etapa-03.md). |
+| Not used; see [ai-log/etapa-03.md](ai-log/etapa-03.md). |
 
 | ID | Requirement | Where (permalink) | How to check |
 |---|---|---|---|
@@ -109,7 +109,7 @@ Open the address printed in the terminal (usually http://localhost:5173).
 | S3-R3 | Data from the project README, not the example | [frontend/src/App.jsx](https://github.com/Jhin00412/Proiect-Tehnologii-Web/blob/e0d6f56ebb780ca46e65a9973e58188a21d8fff6/frontend/src/App.jsx#L1-L77) | Compare the properties with README sample data |
 | S3-R4 | Stage 1 styles reused | [frontend/src/App.css](https://github.com/Jhin00412/Proiect-Tehnologii-Web/blob/e0d6f56ebb780ca46e65a9973e58188a21d8fff6/frontend/src/App.css#L1-L150) | Inspect the rendered page |
 | S3-R5 | `node_modules` ignored and build configured | [frontend/.gitignore](https://github.com/Jhin00412/Proiect-Tehnologii-Web/blob/e0d6f56ebb780ca46e65a9973e58188a21d8fff6/frontend/.gitignore#L1-L14) - [frontend/package.json](https://github.com/Jhin00412/Proiect-Tehnologii-Web/blob/e0d6f56ebb780ca46e65a9973e58188a21d8fff6/frontend/package.json#L6-L10) | Run `npm run build`; confirm `node_modules/` and `dist/` are ignored |
-| S3-R6 | README Stage 3 section and AI log | [README.md](https://github.com/Jhin00412/Proiect-Tehnologii-Web/blob/bca6a1720fc13b3876236d7118c5a0e3874a7cf7/README.md#L1-L105) - [ai_log/etapa-03.md](https://github.com/Jhin00412/Proiect-Tehnologii-Web/blob/bca6a1720fc13b3876236d7118c5a0e3874a7cf7/ai_log/etapa-03.md#L1-L10) | Read |
+| S3-R6 | README Stage 3 section and AI log | [README.md](https://github.com/Jhin00412/Proiect-Tehnologii-Web/blob/bca6a1720fc13b3876236d7118c5a0e3874a7cf7/README.md#L1-L105) - [ai-log/etapa-03.md](https://github.com/Jhin00412/Proiect-Tehnologii-Web/blob/bca6a1720fc13b3876236d7118c5a0e3874a7cf7/ai_log/etapa-03.md#L1-L10) | Read |
 | S3-R7 | Stage 3 commit pushed | [Stage 3 commit](https://github.com/Jhin00412/Proiect-Tehnologii-Web/commit/e0d6f56ebb780ca46e65a9973e58188a21d8fff6) | Check commit history |
 
 ## Stage 4: components
@@ -122,7 +122,7 @@ each property through props.
 
 | Tool | Used for |
 | --- | --- |
-| Gemini AI | Set de carduri pentru a folosi datele existente in format JSON si pentru a curata `App.css` si `App.jsx`; see [ai_log/etapa-04.md](ai_log/etapa-04.md). |
+| Gemini AI | Set de carduri pentru a folosi datele existente in format JSON si pentru a curata `App.css` si `App.jsx`; see [ai-log/etapa-04.md](ai-log/etapa-04.md). |
 
 | ID | Requirement | Where (permalink) | How to check |
 |---|---|---|---|
@@ -131,7 +131,7 @@ each property through props.
 | S4-R3 | `map` + `key={id}`, no console warnings | [frontend/src/components/PropertyList.jsx](https://github.com/Jhin00412/Proiect-Tehnologii-Web/blob/4a6dc04d6d34e1aee2096952ca73af68670b91ed/frontend/src/components/PropertyList.jsx#L58-L66) | Open DevTools Console |
 | S4-R4 | Message for empty list | [frontend/src/components/PropertyList.jsx](https://github.com/Jhin00412/Proiect-Tehnologii-Web/blob/4a6dc04d6d34e1aee2096952ca73af68670b91ed/frontend/src/components/PropertyList.jsx#L55-L57) | Temporarily set the properties array to `[]` |
 | S4-R5 | State changes the card look | [frontend/src/components/PropertyCard.jsx](https://github.com/Jhin00412/Proiect-Tehnologii-Web/blob/4a6dc04d6d34e1aee2096952ca73af68670b91ed/frontend/src/components/PropertyCard.jsx#L5-L21) | Change a property's status |
-| S4-R6 | README Stage 4 section and AI log | [README.md](https://github.com/Jhin00412/Proiect-Tehnologii-Web/blob/bca6a1720fc13b3876236d7118c5a0e3874a7cf7/README.md#L1-L105) - [ai_log/etapa-04.md](https://github.com/Jhin00412/Proiect-Tehnologii-Web/blob/bca6a1720fc13b3876236d7118c5a0e3874a7cf7/ai_log/etapa-04.md#L1-L396) | Read |
+| S4-R6 | README Stage 4 section and AI log | [README.md](https://github.com/Jhin00412/Proiect-Tehnologii-Web/blob/bca6a1720fc13b3876236d7118c5a0e3874a7cf7/README.md#L1-L105) - [ai-log/etapa-04.md](https://github.com/Jhin00412/Proiect-Tehnologii-Web/blob/bca6a1720fc13b3876236d7118c5a0e3874a7cf7/ai_log/etapa-04.md#L1-L396) | Read |
 | S4-R7 | Stage 4 commit pushed | [Stage 4 commit](https://github.com/Jhin00412/Proiect-Tehnologii-Web/commit/4a6dc04d6d34e1aee2096952ca73af68670b91ed) | Check commit history |
 
 ## Stage 5: local state and events
@@ -149,9 +149,9 @@ which is what stage 6 and stage 10 fix.
 | Tool | Used for |
 | --- | --- |
 | ChatGPT | Generating sample property data for testing. |
-| Copilot SDK in VS Code | Implementare stare suplimentara pentru schimb de status al cardului; see [ai_log/etapa-05.md](ai_log/etapa-05.md). |
+| Copilot SDK in VS Code | Implementare stare suplimentara pentru schimb de status al cardului; see [ai-log/etapa-05.md](ai-log/etapa-05.md). |
 
-Details per stage are in the `ai_log/` folder.
+Details per stage are in the `ai-log/` folder.
 
 | ID | Requirement | Where (permalink) | How to check |
 |---|---|---|---|
@@ -161,7 +161,7 @@ Details per stage are in the `ai_log/` folder.
 | S5-R4 | Header counter derived, not in state | [frontend/src/App.jsx](https://github.com/Jhin00412/Proiect-Tehnologii-Web/blob/bca6a1720fc13b3876236d7118c5a0e3874a7cf7/frontend/src/App.jsx#L25-L25) | Toggle a property's status and watch the header |
 | S5-R5 | Immutable updates (no `push`, `splice` or direct assignment) | [frontend/src/App.jsx](https://github.com/Jhin00412/Proiect-Tehnologii-Web/blob/bca6a1720fc13b3876236d7118c5a0e3874a7cf7/frontend/src/App.jsx#L66-L88) | Read the state update functions |
 | S5-R6 | Light/dark toggle: state + `data-theme` on `html` | [frontend/src/App.jsx](https://github.com/Jhin00412/Proiect-Tehnologii-Web/blob/bca6a1720fc13b3876236d7118c5a0e3874a7cf7/frontend/src/App.jsx#L13-L14) - [frontend/src/App.jsx](https://github.com/Jhin00412/Proiect-Tehnologii-Web/blob/bca6a1720fc13b3876236d7118c5a0e3874a7cf7/frontend/src/App.jsx#L90-L96) - [frontend/src/App.css](https://github.com/Jhin00412/Proiect-Tehnologii-Web/blob/bca6a1720fc13b3876236d7118c5a0e3874a7cf7/frontend/src/App.css#L31-L115) | Click the theme button in both OS theme settings |
-| S5-R7 | No console warnings; README and AI log updated | [README.md](https://github.com/Jhin00412/Proiect-Tehnologii-Web/blob/bca6a1720fc13b3876236d7118c5a0e3874a7cf7/README.md#L1-L105) - [ai_log/etapa-05.md](https://github.com/Jhin00412/Proiect-Tehnologii-Web/blob/bca6a1720fc13b3876236d7118c5a0e3874a7cf7/ai_log/etapa-05.md#L1-L1250) | Open DevTools Console |
+| S5-R7 | No console warnings; README and AI log updated | [README.md](https://github.com/Jhin00412/Proiect-Tehnologii-Web/blob/bca6a1720fc13b3876236d7118c5a0e3874a7cf7/README.md#L1-L105) - [ai-log/etapa-05.md](https://github.com/Jhin00412/Proiect-Tehnologii-Web/blob/bca6a1720fc13b3876236d7118c5a0e3874a7cf7/ai_log/etapa-05.md#L1-L1250) | Open DevTools Console |
 | S5-R8 | Stage 5 commit pushed | [Stage 5 commit](https://github.com/Jhin00412/Proiect-Tehnologii-Web/commit/bca6a1720fc13b3876236d7118c5a0e3874a7cf7) | Check commit history |
 
 ## Stage 6: data from a mock API
@@ -177,9 +177,9 @@ npm run dev # terminal 2, http://localhost:5173
 
 | Tool | Used for |
 | --- | --- |
-| Google Antigravity / Gemini | Mutare date in db.json cu json-server, apel fetchProprietati in api.js, incarcare useEffect si tratare stari loading/eroare; see [ai_log/etapa-06.md](ai_log/etapa-06.md). |
+| Google Antigravity / Gemini | Mutare date in db.json cu json-server, apel fetchProprietati in api.js, incarcare useEffect si tratare stari loading/eroare; see [ai-log/etapa-06.md](ai-log/etapa-06.md). |
 
-Details per stage are in the `ai_log/` folder.
+Details per stage are in the `ai-log/` folder.
 
 ### Checklist Etapa 6
 
@@ -190,7 +190,7 @@ Details per stage are in the `ai_log/` folder.
 | S6-R3 | loading message while waiting | [frontend/src/App.jsx](https://github.com/Jhin00412/Proiect-Tehnologii-Web/blob/73c8abadaf276434dec2dae62d613619e8d738b5/frontend/src/App.jsx#L140-L145) | --delay 4000 |
 | S6-R4 | error message when API is down | [frontend/src/App.jsx](https://github.com/Jhin00412/Proiect-Tehnologii-Web/blob/73c8abadaf276434dec2dae62d613619e8d738b5/frontend/src/App.jsx#L147-L154) | stop npm run api, refresh |
 | S6-R5 | fetch only in api.js, URL from env | [frontend/src/api.js](https://github.com/Jhin00412/Proiect-Tehnologii-Web/blob/73c8abadaf276434dec2dae62d613619e8d738b5/frontend/src/api.js#L1-L9) - [frontend/.env.example](https://github.com/Jhin00412/Proiect-Tehnologii-Web/blob/73c8abadaf276434dec2dae62d613619e8d738b5/frontend/.env.example#L1) | search for fetch |
-| S6-R6 | README Stage 6 section + AI log | [README.md](https://github.com/Jhin00412/Proiect-Tehnologii-Web/blob/73c8abadaf276434dec2dae62d613619e8d738b5/README.md) - [ai_log/etapa-06.md](https://github.com/Jhin00412/Proiect-Tehnologii-Web/blob/73c8abadaf276434dec2dae62d613619e8d738b5/ai_log/etapa-06.md) | read |
+| S6-R6 | README Stage 6 section + AI log | [README.md](https://github.com/Jhin00412/Proiect-Tehnologii-Web/blob/73c8abadaf276434dec2dae62d613619e8d738b5/README.md) - [ai-log/etapa-06.md](https://github.com/Jhin00412/Proiect-Tehnologii-Web/blob/73c8abadaf276434dec2dae62d613619e8d738b5/ai_log/etapa-06.md) | read |
 | S6-R7 | commit "Stage 6: data from a mock API" pushed | [Stage 6 commit](https://github.com/Jhin00412/Proiect-Tehnologii-Web/commit/73c8abadaf276434dec2dae62d613619e8d738b5) | check commit history |
 
 ## Stage 7: form and validation
@@ -202,9 +202,9 @@ in the list.
 
 | Tool | Used for |
 | --- | --- |
-| Google Antigravity / Gemini | Formular controlat si validat, operatii CRUD (POST, PATCH, DELETE) prin functia request in api.js, atribute data-testid si configurare tw.json; see [ai_log/etapa-07.md](ai_log/etapa-07.md). |
+| Google Antigravity / Gemini | Formular controlat si validat, operatii CRUD (POST, PATCH, DELETE) prin functia request in api.js, atribute data-testid si configurare tw.json; see [ai-log/etapa-07.md](ai-log/etapa-07.md). |
 
-Details per stage are in the `ai_log/` folder.
+Details per stage are in the `ai-log/` folder.
 
 ### Checklist Etapa 7
 
@@ -216,7 +216,7 @@ Details per stage are in the `ai_log/` folder.
 | S7-R4 | toggle and delete survive refresh | [frontend/src/App.jsx](https://github.com/Jhin00412/Proiect-Tehnologii-Web/blob/dbf213d32767ff09052582a33f4548504399f4f1/frontend/src/App.jsx#L72-L102) | toggle/delete, refresh |
 | S7-R5 | button disabled while sending, form cleared only on success | [frontend/src/components/PropertyForm.jsx](https://github.com/Jhin00412/Proiect-Tehnologii-Web/blob/dbf213d32767ff09052582a33f4548504399f4f1/frontend/src/components/PropertyForm.jsx#L31-L77) | --delay 3000; stop API and submit |
 | S7-R6 | tw.json and the data-testid attributes from table 7.3 | [tw.json](https://github.com/Jhin00412/Proiect-Tehnologii-Web/blob/dbf213d32767ff09052582a33f4548504399f4f1/tw.json), [frontend/src/components/PropertyCard.jsx](https://github.com/Jhin00412/Proiect-Tehnologii-Web/blob/dbf213d32767ff09052582a33f4548504399f4f1/frontend/src/components/PropertyCard.jsx) | querySelectorAll in the console |
-| S7-R7 | README Stage 7 section + AI log | [README.md](https://github.com/Jhin00412/Proiect-Tehnologii-Web/blob/dbf213d32767ff09052582a33f4548504399f4f1/README.md) - [ai_log/etapa-07.md](https://github.com/Jhin00412/Proiect-Tehnologii-Web/blob/dbf213d32767ff09052582a33f4548504399f4f1/ai_log/etapa-07.md) | read |
+| S7-R7 | README Stage 7 section + AI log | [README.md](https://github.com/Jhin00412/Proiect-Tehnologii-Web/blob/dbf213d32767ff09052582a33f4548504399f4f1/README.md) - [ai-log/etapa-07.md](https://github.com/Jhin00412/Proiect-Tehnologii-Web/blob/dbf213d32767ff09052582a33f4548504399f4f1/ai_log/etapa-07.md) | read |
 | S7-R8 | commit "Stage 7: form and validation" pushed | [Stage 7 commit](https://github.com/Jhin00412/Proiect-Tehnologii-Web/commit/dbf213d32767ff09052582a33f4548504399f4f1) | check commit history |
 
 ## Stage 8: routing and detail page
@@ -227,9 +227,9 @@ and an about page, plus a 404 page. Component styles moved to CSS Modules.
 
 | Tool | Used for |
 | --- | --- |
-| Google Antigravity / Gemini | Configurare rute cu React Router (BrowserRouter, Routes, Route, NavLink, Outlet, useParams), pagini de lista, detaliu, despre si 404, migrare stiluri catre CSS Modules (.module.css) si configurare data-testid; see [ai_log/etapa-08.md](ai_log/etapa-08.md). |
+| Google Antigravity / Gemini | Configurare rute cu React Router (BrowserRouter, Routes, Route, NavLink, Outlet, useParams), pagini de lista, detaliu, despre si 404, migrare stiluri catre CSS Modules (.module.css) si configurare data-testid; see [ai-log/etapa-08.md](ai-log/etapa-08.md). |
 
-Details per stage are in the `ai_log/` folder.
+Details per stage are in the `ai-log/` folder.
 
 ### Checklist Etapa 8
 
@@ -241,7 +241,7 @@ Details per stage are in the `ai_log/` folder.
 | S8-R4 | unknown URL shows the app 404 page | [frontend/src/App.jsx](https://github.com/Jhin00412/Proiect-Tehnologii-Web/blob/83bc05d544177d2c781c2cb66b034c46ae735902/frontend/src/App.jsx#L14) - [frontend/src/pages/NotFoundPage.jsx](https://github.com/Jhin00412/Proiect-Tehnologii-Web/blob/83bc05d544177d2c781c2cb66b034c46ae735902/frontend/src/pages/NotFoundPage.jsx#L3-L11) | open /ceva |
 | S8-R5 | each component has its .module.css; index.css only shared styles | [frontend/src/components/Layout.module.css](https://github.com/Jhin00412/Proiect-Tehnologii-Web/blob/83bc05d544177d2c781c2cb66b034c46ae735902/frontend/src/components/Layout.module.css), [frontend/src/pages/ProprietateDetaliuPage.module.css](https://github.com/Jhin00412/Proiect-Tehnologii-Web/blob/83bc05d544177d2c781c2cb66b034c46ae735902/frontend/src/pages/ProprietateDetaliuPage.module.css) - [frontend/src/index.css](https://github.com/Jhin00412/Proiect-Tehnologii-Web/blob/83bc05d544177d2c781c2cb66b034c46ae735902/frontend/src/index.css#L1-L157) | read |
 | S8-R6 | data-testid attributes from tables 7.3 and 8.2; detail route /<resource>/:id | [frontend/src/components/Layout.jsx](https://github.com/Jhin00412/Proiect-Tehnologii-Web/blob/83bc05d544177d2c781c2cb66b034c46ae735902/frontend/src/components/Layout.jsx#L14), [frontend/src/components/PropertyCard.jsx](https://github.com/Jhin00412/Proiect-Tehnologii-Web/blob/83bc05d544177d2c781c2cb66b034c46ae735902/frontend/src/components/PropertyCard.jsx#L11-L42), [frontend/src/pages/ProprietateDetaliuPage.jsx](https://github.com/Jhin00412/Proiect-Tehnologii-Web/blob/83bc05d544177d2c781c2cb66b034c46ae735902/frontend/src/pages/ProprietateDetaliuPage.jsx#L41-L65), [frontend/src/pages/NotFoundPage.jsx](https://github.com/Jhin00412/Proiect-Tehnologii-Web/blob/83bc05d544177d2c781c2cb66b034c46ae735902/frontend/src/pages/NotFoundPage.jsx#L5) | querySelector in the console |
-| S8-R7 | README Stage 8 section + AI log | [README.md](https://github.com/Jhin00412/Proiect-Tehnologii-Web/blob/83bc05d544177d2c781c2cb66b034c46ae735902/README.md) - [ai_log/etapa-08.md](https://github.com/Jhin00412/Proiect-Tehnologii-Web/blob/83bc05d544177d2c781c2cb66b034c46ae735902/ai_log/etapa-08.md) | read |
+| S8-R7 | README Stage 8 section + AI log | [README.md](https://github.com/Jhin00412/Proiect-Tehnologii-Web/blob/83bc05d544177d2c781c2cb66b034c46ae735902/README.md) - [ai-log/etapa-08.md](https://github.com/Jhin00412/Proiect-Tehnologii-Web/blob/83bc05d544177d2c781c2cb66b034c46ae735902/ai_log/etapa-08.md) | read |
 | S8-R8 | commit "Stage 8: routing and detail page" pushed | [Stage 8 commit](https://github.com/Jhin00412/Proiect-Tehnologii-Web/commit/83bc05d544177d2c781c2cb66b034c46ae735902) | check commit history |
 
 ## Stage 9: own backend
@@ -259,9 +259,9 @@ cd frontend && npm install && npm run dev   # terminal 2, port 5173
 
 | Tool | Used for |
 | --- | --- |
-| Google Antigravity / Gemini | Creare server Express in `backend/` (rute REST `/proprietati`, validare pe server, CORS, tratare erori), actualizare `frontend/src/api.js` pentru `body.error`, eliminare `json-server`; see [ai_log/etapa-09.md](ai_log/etapa-09.md). |
+| Google Antigravity / Gemini | Creare server Express in `backend/` (rute REST `/proprietati`, validare pe server, CORS, tratare erori), actualizare `frontend/src/api.js` pentru `body.error`, eliminare `json-server`; see [ai-log/etapa-09.md](ai-log/etapa-09.md). |
 
-Details per stage are in the `ai_log/` folder.
+Details per stage are in the `ai-log/` folder.
 
 ### Checklist Etapa 9
 
@@ -272,7 +272,7 @@ Details per stage are in the `ai_log/` folder.
 | S9-R3 | invalid data returns 400 with a clear message | `backend/src/validation.js` | `POST` with empty title |
 | S9-R4 | React app works with `json-server` removed | `frontend/package.json`, `frontend/src/api.js` | stop everything but backend |
 | S9-R5 | no CORS errors in the browser console | `backend/src/app.js` | open console |
-| S9-R6 | README Stage 9 section + AI log | `README.md`, `ai_log/etapa-09.md` | read |
+| S9-R6 | README Stage 9 section + AI log | `README.md`, `ai-log/etapa-09.md` | read |
 | S9-R7 | commit "Stage 9" pushed | — | commit history |
 
 ## Stage 10: MariaDB and full CRUD
@@ -308,7 +308,7 @@ Reset the database and restore its sample rows with `docker compose down -v` fol
 | S10-R5 | Client values are parameterized | `backend/src/routes/proprietati.js` | Inspect queries for `?` placeholders |
 | S10-R6 | `.env` is ignored and app connects as a non-root user | `.gitignore`, `backend/.env.example` | Check tracked files and DB settings |
 | S10-R7 | Compose starts the DB and `down -v` resets sample data | `docker-compose.yml`, `database/schema.sql` | Run both Compose commands |
-| S10-R8 | Stage section and AI log are present | `README.md`, `ai_log/etapa-10.md` | Read |
+| S10-R8 | Stage section and AI log are present | `README.md`, `ai-log/etapa-10.md` | Read |
 | S10-R9 | Stage 10 commit is published | — | Check commit history after push |
 
 ## Stage 11: authentication
@@ -319,9 +319,9 @@ Register and login with hashed passwords (`bcryptjs`) and JWT. Every property be
 
 | Tool | Used for |
 | --- | --- |
-| Google Antigravity / Gemini | Implementare autentificare JWT in backend (`auth.js`, `middleware/auth.js`, `server.js`, `app.js`, regula de proprietate `req.user.id` in `proprietati.js`), actualizare `database/schema.sql` cu doi utilizatori demo, si adaugare `AuthContext`, `ProtectedRoute`, `LoginPage`, `RegisterPage`, header autentificare si interceptare 401 in frontend; see [ai_log/etapa-11.md](ai_log/etapa-11.md). |
+| Google Antigravity / Gemini | Implementare autentificare JWT in backend (`auth.js`, `middleware/auth.js`, `server.js`, `app.js`, regula de proprietate `req.user.id` in `proprietati.js`), actualizare `database/schema.sql` cu doi utilizatori demo, si adaugare `AuthContext`, `ProtectedRoute`, `LoginPage`, `RegisterPage`, header autentificare si interceptare 401 in frontend; see [ai-log/etapa-11.md](ai-log/etapa-11.md). |
 
-Details per stage are in the `ai_log/` folder.
+Details per stage are in the `ai-log/` folder.
 
 ### Checklist Etapa 11
 
@@ -334,7 +334,7 @@ Details per stage are in the `ai_log/` folder.
 | S11-R5 | another user's item gives 404 on read, update and delete | [backend/src/routes/proprietati.js](https://github.com/Jhin00412/Proiect-Tehnologii-Web/blob/f42df652df0e986a3415b792d667f5d4ca0303da/backend/src/routes/proprietati.js#L36-L48) | curl with Ana's token on Bogdan's id |
 | S11-R6 | user_id comes only from req.user.id | [backend/src/routes/proprietati.js](https://github.com/Jhin00412/Proiect-Tehnologii-Web/blob/f42df652df0e986a3415b792d667f5d4ca0303da/backend/src/routes/proprietati.js#L31-L116) | search for DEMO_USER_ID, req.body.user_id |
 | S11-R7 | refresh keeps the session, logout closes it | [frontend/src/auth/AuthContext.jsx](https://github.com/Jhin00412/Proiect-Tehnologii-Web/blob/f42df652df0e986a3415b792d667f5d4ca0303da/frontend/src/auth/AuthContext.jsx#L1-L42), [frontend/src/components/Layout.jsx](https://github.com/Jhin00412/Proiect-Tehnologii-Web/blob/f42df652df0e986a3415b792d667f5d4ca0303da/frontend/src/components/Layout.jsx#L25-L58) | refresh, then Iesire |
-| S11-R8 | README Stage 11 section + AI log | [README.md](https://github.com/Jhin00412/Proiect-Tehnologii-Web/blob/f42df652df0e986a3415b792d667f5d4ca0303da/README.md) - [ai_log/etapa-11.md](https://github.com/Jhin00412/Proiect-Tehnologii-Web/blob/f42df652df0e986a3415b792d667f5d4ca0303da/ai_log/etapa-11.md) | read |
+| S11-R8 | README Stage 11 section + AI log | [README.md](https://github.com/Jhin00412/Proiect-Tehnologii-Web/blob/f42df652df0e986a3415b792d667f5d4ca0303da/README.md) - [ai-log/etapa-11.md](https://github.com/Jhin00412/Proiect-Tehnologii-Web/blob/f42df652df0e986a3415b792d667f5d4ca0303da/ai_log/etapa-11.md) | read |
 | S11-R9 | commit "Stage 11" pushed | [Stage 11 commit](https://github.com/Jhin00412/Proiect-Tehnologii-Web/commit/f42df652df0e986a3415b792d667f5d4ca0303da) | commit history |
 
 ## Status

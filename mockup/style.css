@@ -20,6 +20,27 @@
     --red: #a94c3d;
 }
 
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #17120f;
+        --card: #211b17;
+        --input: #302720;
+        --text: #f4e9df;
+        --muted: #c0aa98;
+        --border: #594536;
+        --accent: #e9945b;
+        --accent-dark: #ce7440;
+        --brown: #f0c5a5;
+        --brown-light: #dfad8c;
+        --green: #9bc58f;
+        --red: #e58b7d;
+    }
+
+    body {
+        background: var(--bg);
+    }
+}
+
 /* GENERAL */
 
 body {
